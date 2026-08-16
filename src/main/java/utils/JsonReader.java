@@ -38,4 +38,29 @@ public class JsonReader {
         }
         return texts;
     }
+    public static String getLoginUsername() {
+        try { ObjectMapper mapper = new ObjectMapper();
+
+            JsonNode root = mapper.readTree(new File("src/test/resources/testData/loginData.json"));
+
+            return root.get("username").asText();
+        }
+        catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static String getLoginPassword() {
+        try { ObjectMapper mapper = new ObjectMapper();
+
+            JsonNode root = mapper.readTree(
+                    new File("src/test/resources/testData/loginData.json")
+            );
+
+            return root.get("password").asText();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

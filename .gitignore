@@ -52,3 +52,5 @@ out/
 bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
+
+src/test/resources/testData/loginData.json
