@@ -1,11 +1,11 @@
-package ShahidTests;
+package shahidTests;
 
-import Base.BaseTest;
+import base.BaseTest;
 import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
     @Test
     public void openShahid() {
-        driver.get("https://shahid.mbc.net/ar");
+        getDriver().get(baseUrl + "/ar");
     }
 }

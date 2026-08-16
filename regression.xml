@@ -1,0 +1,28 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Regression"
+       parallel="tests"
+       thread-count="3">
+
+    <test name="Arabic Promo Test">
+        <parameter name="language" value="ar"/>
+        <classes>
+            <class name="shahidTests.PromoPageTest"/>
+        </classes>
+    </test>
+
+    <test name="English Promo Test">
+        <parameter name="language" value="en"/>
+        <classes>
+            <class name="shahidTests.PromoPageTest"/>
+        </classes>
+    </test>
+
+    <test name="French Promo Test">
+        <parameter name="language" value="fr"/>
+        <classes>
+            <class name="shahidTests.PromoPageTest"/>
+        </classes>
+    </test>
+
+</suite>

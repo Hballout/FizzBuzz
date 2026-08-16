@@ -1,32 +1,38 @@
-package ShahidTests;
+package shahidTests;
 
-import Base.BaseTest;
+import base.BaseTest;
 import org.testng.Assert;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
-import Pages.PromoPage;
-import utils.ConfigReader;
+import pages.PromoPage;
 import utils.JsonReader;
 import java.util.List;
 
 public class PromoPageTest extends BaseTest {
     @Test
-    public void verifyPromoPageTexts() {
-        PromoPage promoPage = new PromoPage(driver);
-        promoPage.openPromoPage(
-                ConfigReader.getUrl() );
+    @Parameters("language")
+    public void verifyPromoPageTexts(String language) {
+        PromoPage promoPage =
+                new PromoPage(getDriver(), baseUrl);
 
+        promoPage.openPromoPage(language);
         Assert.assertTrue(
                 promoPage.isPageLoaded(),
-                "Promo page did not load" );
+                "Promo page did not load for language: " + language
+        );
 
-        List<String> texts = JsonReader.getPromoTexts();
-        SoftAssert softAssert =  new SoftAssert();
+        List<String> texts = JsonReader.getPromoTexts(language);
+
+        SoftAssert softAssert = new SoftAssert();
 
         for (String text : texts) {
             softAssert.assertTrue(
                     promoPage.isTextDisplayed(text),
-                    "Text not found: " + text );
+                    "Text not found for language "
+                            + language
+                            + ": "
+                            + text);
         }
         softAssert.assertAll();
     }

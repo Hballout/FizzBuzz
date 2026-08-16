@@ -8,20 +8,33 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class JsonReader {
-    public static List<String> getPromoTexts() {
+    public static List<String> getPromoTexts(String language) {
         List<String> texts = new ArrayList<>();
+
         try {
             ObjectMapper mapper = new ObjectMapper();
             JsonNode root = mapper.readTree(
-                    new File("src/test/resources/testdata/promoData.json")
-            );
-            JsonNode promoTexts = root.get("promoTexts");
-            for (JsonNode text : promoTexts) {
-                texts.add(text.asText());
+                    new File("src/test/resources/testdata/promoData.json"));
+
+            JsonNode languages = root.get("languages");
+            for (JsonNode languageNode : languages) {
+                String languageCode =  languageNode.get("language").asText();
+
+                if (languageCode.equals(language)) {
+                    JsonNode textArray =
+                            languageNode.get("texts");
+
+                    for (JsonNode text : textArray) {
+                        texts.add(text.asText());
+                    }
+                    break;
+                }
             }
         }
         catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(
+                    "Failed to read promo test data",
+                    e );
         }
         return texts;
     }

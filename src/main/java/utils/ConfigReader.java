@@ -11,15 +11,13 @@ public class ConfigReader {
             properties = new Properties();
             FileInputStream input =
                     new FileInputStream(
-                            "src/test/resources/config/config.properties"
-                    );
+                            "src/test/resources/config/config.properties");
             properties.load(input);
         }
         catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
-
     public static String getUrl() {
         String environment =
                 properties.getProperty("environment");
