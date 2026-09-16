@@ -1,28 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="Regression"
+<suite name="Regression Suite"
        parallel="tests"
-       thread-count="3">
+       thread-count="3"
+       >
 
-    <test name="Arabic Promo Test">
+    <listeners>
+        <listener class-name="listeners.HtmlReport"/>
+        <listener class-name="listeners.AllureTestListener"/>
+    </listeners>
+
+    <test name="Arabic Regression">
         <parameter name="language" value="ar"/>
         <classes>
             <class name="shahidTests.PromoPageTest"/>
         </classes>
     </test>
 
-    <test name="English Promo Test">
+
+  <test name="English Regression">
         <parameter name="language" value="en"/>
         <classes>
             <class name="shahidTests.PromoPageTest"/>
         </classes>
     </test>
 
-    <test name="French Promo Test">
+
+    <test name="French Regression">
         <parameter name="language" value="fr"/>
         <classes>
             <class name="shahidTests.PromoPageTest"/>
         </classes>
     </test>
+
+    <test name="Login Test">
+        <classes>
+            <class name="shahidTests.LoginTest"/>
+        </classes>
+    </test>
+
 
 </suite>

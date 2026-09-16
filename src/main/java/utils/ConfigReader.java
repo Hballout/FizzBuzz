@@ -18,10 +18,15 @@ public class ConfigReader {
             throw new RuntimeException(e);
         }
     }
+    public static String getEnvironment(){
+        return  properties.getProperty("environment");
+    }
     public static String getUrl() {
-        String environment =
-                properties.getProperty("environment");
+        String environment = getEnvironment();
         return properties.getProperty(
                 environment + ".url" );
+    }
+    public static String getBrowser(){
+        return properties.getProperty("browser");
     }
 }

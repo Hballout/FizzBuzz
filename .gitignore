@@ -54,3 +54,8 @@ bin/
 !**/src/test/**/bin/
 
 src/test/resources/testData/loginData.json
+
+.idea/
+allure-results/
+allure-report/
+test-output/
