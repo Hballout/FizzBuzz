@@ -1,0 +1,10 @@
+.idea/
+.venv/
+__pycache__/
+allure-results/
+allure-report/
+test-results/
+*.pyc
+.DS_Store
+resources/testData/loginData.json
+*.iml
